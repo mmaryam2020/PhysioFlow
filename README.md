@@ -1,6 +1,6 @@
-# PhysioFlow
+# PhysioFlow — Clinical Sanctuary
 
-A simple, modern, and mobile-friendly physiotherapy application designed for a single physiotherapist to create exercise programs for a single patient.
+A premium, modular physiotherapy rehabilitation companion designed for precision recovery and effortless clinician-patient collaboration.
 
 ## Features Fixed & Implemented
 
