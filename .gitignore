@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output (Vercel builds from source)
+dist/
+
+# macOS
+.DS_Store
+
+# Vite local env files
+*.local
+.env
+.env.*
+!.env.example

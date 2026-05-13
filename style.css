@@ -1,0 +1,455 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --sage: #2E8B57; /* SeaGreen */
+  --sage-dark: #1e5a38;
+  --sage-light: #f6fbf3;
+  --sage-surface: #edf1ea;
+  
+  --background: #FDFCFB; /* Pearl White */
+  --surface: #ffffff;
+  --glass: rgba(255, 255, 255, 0.7);
+  
+  --text-main: #1E293B; /* Slate 800 */
+  --text-muted: #64748B; /* Slate 500 */
+  
+  --outline: rgba(0,0,0,0.04);
+  --outline-variant: #e2e8f0;
+  
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.03), 0 8px 24px rgba(0,0,0,0.04);
+  --shadow-md: 0 12px 24px rgba(0,0,0,0.05), 0 24px 48px rgba(0,0,0,0.05);
+  
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 80px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.app-header {
+  padding: 24px 24px 16px;
+  background: rgba(253, 252, 251, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--outline);
+}
+
+.app-header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: -0.01em;
+}
+
+.role-badge {
+  background: var(--sage-surface);
+  color: var(--sage-dark);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* Layout */
+.content {
+  flex: 1;
+  padding: 0 20px 100px;
+  animation: fadeUp 0.3s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-main);
+  margin: 32px 0 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--outline);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.card-hero {
+  background: var(--sage-dark);
+  color: white;
+  border: none;
+}
+
+.card-hero h2 {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--sage);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 99px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  width: 100%;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 8px 16px rgba(46, 139, 87, 0.2);
+  line-height: 1.2;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(79, 97, 69, 0.2);
+}
+
+.btn-secondary {
+  background: var(--sage-surface);
+  color: var(--sage-dark);
+  border: none;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 15px;
+  width: 100%;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-widget {
+  background: var(--surface);
+  padding: 16px 12px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid var(--outline);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sage-dark);
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 20px 24px;
+  border-top: 1px solid var(--outline);
+  z-index: 1000;
+}
+
+.floating-actions {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  padding: 0 20px;
+  z-index: 1100;
+  pointer-events: none; /* Allows clicking through the container */
+}
+
+.floating-actions > * {
+  pointer-events: auto; /* Re-enable for buttons */
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.nav-item.active {
+  color: var(--sage-dark);
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Exercise Library Items */
+.exercise-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  border: 1px solid var(--outline);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.exercise-item.selected {
+  border-color: var(--sage);
+  background: var(--sage-surface);
+}
+
+.exercise-thumb {
+  width: 64px;
+  height: 64px;
+  background: var(--sage-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Category Chips Grid */
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1.5px solid var(--outline-variant);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chip.active {
+  background: var(--sage-dark);
+  color: white;
+  border-color: var(--sage-dark);
+}
+
+/* Workout View specifics */
+.exercise-display-card {
+  background: var(--sage-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-display-card img {
+  width: 100%;
+  display: block;
+}
+
+.workout-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.workout-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+}
+
+.workout-reps {
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--sage-dark);
+  line-height: 1;
+  text-align: center;
+}
+
+.workout-reps-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-top: 4px;
+  margin-bottom: 40px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Workout & Rest Phase Layouts */
+.workout-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.rest-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--sage-dark);
+  color: white;
+}
+
+.rest-screen .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rest-timer-value {
+  font-size: 80px;
+  font-weight: 900;
+  margin-bottom: 40px;
+}
+
+.rest-label {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.workout-header-image {
+  margin-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 60px 20px 40px;
+  background: var(--sage-light);
+}
+
+.workout-controls {
+  width: 100%;
+  max-width: 300px;
+  margin-top: auto;
+  padding-bottom: 40px;
+  display: flex;
+  gap: 12px;
+}
+
+.workout-notes-chip {
+  font-size: 14px;
+  background: var(--sage-surface);
+  padding: 8px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.btn-rest-secondary {
+  flex: 1;
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.btn-rest-primary {
+  flex: 1;
+  background: white;
+  color: var(--sage-dark);
+}
